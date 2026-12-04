@@ -293,7 +293,7 @@ def create_memory_tools(
             coroutine=asearch_memory,
             name="chordian_memory_search",
             description=(
-                "Search the configured Chordian Knowledge Memory. This is read-only."
+                "Run hybrid search across the configured Chordian Knowledge Memory. This is read-only."
             ),
             args_schema=_SearchArgs,
         ),
