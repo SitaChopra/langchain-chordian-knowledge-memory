@@ -2,9 +2,11 @@
 
 `langchain-chordian-knowledge-memory` provides LangChain tools for Chordian's Memory REST API. It is separate from the Memory MCP client and from Chordian's platform Search API for people and companies.
 
+Chordian Knowledge Memory unifies documents, entities, relationships, vector embeddings, provenance, and temporal history in one multi-model store. The search tool retrieves across these knowledge forms with hybrid search, while LangChain remains in control of agent orchestration.
+
 ## What it provides
 
-- `chordian_memory_search` searches the configured knowledge memory.
+- `chordian_memory_search` performs hybrid search across the configured knowledge memory.
 - `chordian_memory_save` writes text and metadata to memory.
 - `chordian_memory_get_entity` explores an entity in the memory graph.
 
@@ -17,7 +19,7 @@ Search and save use the documented Memory API endpoints. Platform Search API fun
 - A Memory key (`mk_...`) or an authorized OAuth access token. Platform keys (`ck_...`) are not supported here.
 - HTTPS for remote endpoints. Plain HTTP is permitted only for loopback testing.
 
-The Memory key is sent in the `Authorization: Bearer` header. It is never placed in a URL, tool argument, or returned result.
+The Memory key is sent in the `Authorization: Bearer` header. It is never placed in a URL, tool argument, or returned result. Chordian also documents value-level PII masking and hybrid post-quantum TLS key exchange (X25519 + ML-KEM-768); this package does not configure those platform controls.
 
 ## Install and configure
 
@@ -75,7 +77,7 @@ Individual search/save calls may also provide `vault` or `space` to select a sco
 
 The tools follow the Chordian Python SDK contract:
 
-- Search: `POST /api/v1/memory/search`, with `query`, `limit`, and `top_k`.
+- Hybrid search: `POST /api/v1/memory/search`, with `query`, `limit`, and `top_k`.
 - Save: `POST /api/v1/memory/ingest`, with content, metadata, and routing.
 - Entity lookup: `GET /api/v1/memory/graph/explore/{entity_id}`, with `depth`.
 
