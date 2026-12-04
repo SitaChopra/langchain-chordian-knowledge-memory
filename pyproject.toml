@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "langchain-chordian-knowledge-memory"
-version = "0.1.0"
-description = "LangChain tools for Chordian Knowledge Memory"
+version = "0.1.1"
+description = "LangChain tools for Chordian's unified multi-model Knowledge Memory and hybrid search"
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.11"
