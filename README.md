@@ -4,6 +4,8 @@
 
 Chordian Knowledge Memory unifies documents, entities, relationships, vector embeddings, provenance, and temporal history in one multi-model store. The search tool retrieves across these knowledge forms with hybrid search, while LangChain remains in control of agent orchestration.
 
+Listed in the [LangChain Python integrations directory](https://docs.langchain.com/oss/python/integrations/providers/all_providers).
+
 ## What it provides
 
 - `chordian_memory_search` performs hybrid search across the configured knowledge memory.
